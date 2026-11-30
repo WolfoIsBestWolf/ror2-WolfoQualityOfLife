@@ -20,11 +20,19 @@ namespace WolfoQoL_Client.Skins
             {
                 Skins_Engi.FixedTurret();
                 Skins_Engi.AltTrail();
+                NautSkin();
             }
             if (WConfig.cfgSkinEngiHarpoons.Value)
             {
                 Skins_Engi.Harpoons();
             }
+        }
+
+        private static void NautSkin()
+        {
+            Material matEngiAltHallow = Addressables.LoadAssetAsync<Material>(key: "RoR2/Base/Engi/matEngiAltHallow.mat").WaitForCompletion();
+            matEngiAltHallow.SetTexture("_EmTex", Assets.Bundle.LoadAsset<Texture2D>("Assets/WQoL/SkinScalable/mdlEngiAltHallowEmission.png"));
+            matEngiAltHallow.SetColor("_EmColor",Color.white);
         }
 
         public static void AltTrail()

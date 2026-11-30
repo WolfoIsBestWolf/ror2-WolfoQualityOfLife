@@ -113,7 +113,7 @@ namespace WolfoQoL_Client.DeathScreen
             }
             else
             {
-                Log.LogWarning("IL Failed: Track_DoTDamage_MinionHurt");
+                Log.LogError("IL Failed: Track_DoTDamage_MinionHurt");
             }
         }
 
@@ -142,7 +142,7 @@ namespace WolfoQoL_Client.DeathScreen
             }
             else
             {
-                Log.LogWarning("IL Failed: HealthComponent_HandleHeal");
+                Log.LogError("IL Failed: HealthComponent_HandleHeal");
             }
         }
 

@@ -67,7 +67,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Evis.CreateBlinkEffect");
+                Log.LogError("IL Failed: Red Merc: Evis.CreateBlinkEffect");
             }
         }
 
@@ -227,7 +227,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: IL.EntityStates.Merc.Evis.OnExit");
+                Log.LogError("IL Failed: Red Merc: IL.EntityStates.Merc.Evis.OnExit");
             }
         }
 
@@ -261,7 +261,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: GroundLight2_OnEnter");
+                Log.LogError("IL Failed: Red Merc: GroundLight2_OnEnter");
             }
         }
 
@@ -281,7 +281,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: WhirlwindBase_FixedUpdate");
+                Log.LogError("IL Failed: Red Merc: WhirlwindBase_FixedUpdate");
             }
         }
 
@@ -301,7 +301,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: WhirlwindBase_OnEnter");
+                Log.LogError("IL Failed: Red Merc: WhirlwindBase_OnEnter");
             }
         }
 
@@ -321,7 +321,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Uppercut_FixedUpdate");
+                Log.LogError("IL Failed: Red Merc: Uppercut_FixedUpdate");
             }
         }
 
@@ -340,7 +340,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Uppercut_OnEnter");
+                Log.LogError("IL Failed: Red Merc: Uppercut_OnEnter");
             }
         }
 
@@ -369,7 +369,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Assaulter2_OnEnter");
+                Log.LogError("IL Failed: Red Merc: Assaulter2_OnEnter");
             }
         }
 
@@ -389,7 +389,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Evis.CreateBlinkEffect");
+                Log.LogError("IL Failed: Red Merc: Evis.CreateBlinkEffect");
             }
         }
 
@@ -409,7 +409,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Evis_FixedUpdate");
+                Log.LogError("IL Failed: Red Merc: Evis_FixedUpdate");
             }
 
             if (c.TryGotoNext(MoveType.Before,
@@ -433,7 +433,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Evis_FixedUpdate");
+                Log.LogError("IL Failed: Red Merc: Evis_FixedUpdate");
             }
         }
 
@@ -480,7 +480,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: Red Merc: Merc.EvisDash.FixedUpdate");
+                Log.LogError("IL Failed: Red Merc: Merc.EvisDash.FixedUpdate");
             }
         }
 

@@ -109,7 +109,7 @@ namespace WolfoQoL_Client.Text
             }
             else
             {
-                Log.LogWarning("IL Failed: IL.ScrappingMessage");
+                Log.LogError("IL Failed: IL.ScrappingMessage");
             }
         }
 
@@ -210,7 +210,7 @@ namespace WolfoQoL_Client.Text
             }
             else
             {
-                Log.LogWarning("IL Failed: IL.PurchaseInteraction.OnInteractionBegin");
+                Log.LogError("IL Failed: IL.PurchaseInteraction.OnInteractionBegin");
             }
         }
 

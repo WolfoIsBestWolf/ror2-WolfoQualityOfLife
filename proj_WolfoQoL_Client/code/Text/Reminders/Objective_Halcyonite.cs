@@ -174,7 +174,7 @@ namespace WolfoQoL_Client.Reminders
             }
             else
             {
-                Log.LogWarning("IL Failed: Update_Objective");
+                Log.LogError("IL Failed: Update_Objective");
             }
 
         }

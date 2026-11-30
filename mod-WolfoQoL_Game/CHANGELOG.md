@@ -1,17 +1,17 @@
 #Changelog
 ```
-v1.1.1
-Moved ContentSourceLimit removal here.
--Removes the limit of 2 dlcs per stage for general interactables like chests/drones.
--Seperate config for "dlc" heavy interactables.
+v1.2.0 
 
--Acrid spawn invul or smth idk
+Configs to allow dlc endings and other things usually disabled things in Eclipse.
+* Void Locust / False Son / Solus Heart / Anima Harvester
+* Bulwarks Ambry / Beads of Fealty / Moment Whole
 
-Items that miss the map border or exit too horizontally now also get caught and teleported.
+Increased logbook drop rate for Special-Scaled bosses to 10%.
 
-Collective Elites falling out of the map no longer drop keys.
-
-
+Fixed mod not loading after HC patch.
+Fixed a case where items that miss the map border or exit too horizontally not getting teleported.
+```
+```
 v1.1.0 
 
 Dead Drones falling off or through the map now teleport up.

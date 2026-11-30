@@ -1,0 +1,28 @@
+ManifestFileVersion: 0
+CRC: 3377500768
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: loopvariants
+      Dependencies: {}
+    Info_1:
+      Name: wolfoqualityoflife
+      Dependencies: {}
+    Info_2:
+      Name: altskins
+      Dependencies: {}
+    Info_3:
+      Name: simulacrumadditions
+      Dependencies: {}
+    Info_4:
+      Name: artifacts_vanilla
+      Dependencies: {}
+    Info_5:
+      Name: true_artifacts
+      Dependencies: {}
+    Info_6:
+      Name: artifacts_new
+      Dependencies: {}
+    Info_7:
+      Name: 26027639b26b527032f803854127a279.bundle
+      Dependencies: {}

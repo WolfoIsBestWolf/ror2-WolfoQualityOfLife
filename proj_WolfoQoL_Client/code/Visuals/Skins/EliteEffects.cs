@@ -122,7 +122,7 @@ namespace WolfoQoL_Client.Skins
             }
             else
             {
-                Log.LogWarning("IL Failed: IL.EntityStates.Bell.BellWeapon.ChargeTrioBomb.FixedUpdate");
+                Log.LogError("IL Failed: IL.EntityStates.Bell.BellWeapon.ChargeTrioBomb.FixedUpdate");
             }
         }
 

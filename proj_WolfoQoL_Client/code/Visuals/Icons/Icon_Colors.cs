@@ -37,7 +37,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: TP RED DISCOVER CHANGE");
+                Log.LogError("IL Failed: TP RED DISCOVER CHANGE");
             }
         }
 

@@ -309,7 +309,7 @@ namespace WolfoQoL_Client.Text
             }
             else
             {
-                Log.LogWarning("IL Failed: PurchaseInteraction_GetContextString");
+                Log.LogError("IL Failed: PurchaseInteraction_GetContextString");
             }
         }
 
@@ -398,7 +398,7 @@ namespace WolfoQoL_Client.Text
             }
             else
             {
-                Log.LogWarning("IL Failed: SIL_PICKUP");
+                Log.LogError("IL Failed: SIL_PICKUP");
             }
         }
         */

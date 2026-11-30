@@ -45,10 +45,10 @@ namespace WQoL_Gameplay
         public static void Start()
         {
 
-            RedWhip.BetterRedWhipCheck();
-            On.EntityStates.LunarTeleporter.LunarTeleporterBaseState.FixedUpdate += LunarTeleporterBaseState_FixedUpdate;
-
-            if (WConfig.ItemsTeleport.Value)
+            //RedWhip.BetterRedWhipCheck();
+            IL.EntityStates.LunarTeleporter.LunarTeleporterBaseState.FixedUpdate += LunarTeleporterBaseState_FixedUpdate1;
+         
+            if (WConfig.cfgTeleportDrones.Value)
             {
                 Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/Common/PickupDroplet.prefab").WaitForCompletion().AddComponent<ItemOrbPhysicsChanger>();
 
@@ -60,10 +60,13 @@ namespace WQoL_Gameplay
                 Addressables.LoadAssetAsync<GameObject>(key: "cda6217a2c0775c42a3f456b3bb5e073").WaitForCompletion().layer = LayerIndex.fakeActor.intVal;
 
                 On.RoR2.MapZone.TryZoneStart += TeleportItems;
+            }
+            if (WConfig.cfgTeleportDrones.Value)
+            {
+                On.RoR2.MapZone.CharacterEligibleForTeleport += AllowDroneTeleports;
                 On.EntityStates.Drone.DeathState.OnEnter += TeleportBrokenDronesUp;
             }
- 
-            SceneDirector.onGenerateInteractableCardSelection += MORESCANNERS;
+
 
 
             //More compact drop angle
@@ -78,26 +81,53 @@ namespace WQoL_Gameplay
 
             On.PowerOrbKeySpawner.SpawnKey += PowerOrbKeySpawner_SpawnKey;
 
+            SceneDirector.onGenerateInteractableCardSelection += MoreLogbooks_RadarScanner;
+            On.RoR2.CharacterMaster.ScaleDifficultyAsBoss += MoreLogbooks_SpecialBosses;
+        }
 
-            //Move this somewhere
-            On.EntityStates.Croco.Spawn.OnEnter += (orig, self) =>
+        private static bool AllowDroneTeleports(On.RoR2.MapZone.orig_CharacterEligibleForTeleport orig, MapZone self, CharacterBody characterBody)
+        {
+            if (characterBody.master == null)
             {
-                orig(self);
-                if (NetworkServer.active)
-                {
-                    self.characterBody.AddBuff(RoR2Content.Buffs.HiddenInvincibility);
-                }
-            };
-            On.EntityStates.Croco.Spawn.OnExit += (orig, self) =>
-            {
-                orig(self);
-                if (NetworkServer.active)
-                {
-                    self.characterBody.RemoveBuff(RoR2Content.Buffs.HiddenInvincibility);
-                    self.characterBody.AddTimedBuff(RoR2Content.Buffs.HiddenInvincibility, 3f);
-                }
-            };  
+                return characterBody.IsDrone && characterBody.healthComponent && !characterBody.healthComponent.alive;
+            }
+            return orig(self, characterBody);  
+        }
 
+        private static void MoreLogbooks_SpecialBosses(On.RoR2.CharacterMaster.orig_ScaleDifficultyAsBoss orig, CharacterMaster self, float hpDivisor, float damageDivisor, bool boostByHPPlayerCount)
+        {
+            orig(self, hpDivisor, damageDivisor, boostByHPPlayerCount);
+            CharacterBody body = self.GetBody();
+            if (body)
+            {
+                DeathRewards deathRewards = body.GetComponent<DeathRewards>();
+                if (deathRewards && deathRewards.useLogbookDropChanceOverride == false)
+                {
+                    deathRewards.logbookDropChanceOverride = 10f;
+                    deathRewards.useLogbookDropChanceOverride = true;
+                }
+            }
+        }
+
+        private static void LunarTeleporterBaseState_FixedUpdate1(ILContext il)
+        {
+            ILCursor c = new ILCursor(il);
+            if (c.TryGotoNext(MoveType.After,
+            x => x.MatchCallvirt("RoR2.TeleporterInteraction", "get_isIdle")))
+            {
+                c.EmitDelegate<System.Func<bool, bool>>((yes) =>
+                {
+                    if (TeleporterInteraction.instance.isCharged)
+                    {
+                        return true;
+                    }
+                    return yes;
+                });
+            }
+            else
+            {
+                WGQoLMain.Log.LogWarning("IL Failed : ConsistentLavaDamageForAllies");
+            }
         }
 
         private static void PowerOrbKeySpawner_SpawnKey(On.PowerOrbKeySpawner.orig_SpawnKey orig, PowerOrbKeySpawner self, DamageReport damageReport)
@@ -134,12 +164,12 @@ namespace WQoL_Gameplay
             }
             else
             {
-                WGQoLMain.log.LogWarning("IL Failed : ConsistentLavaDamageForAllies");
+                WGQoLMain.Log.LogWarning("IL Failed : ConsistentLavaDamageForAllies");
             }
         }
 
 
-        public static void MORESCANNERS(SceneDirector scene, DirectorCardCategorySelection dccs)
+        public static void MoreLogbooks_RadarScanner(SceneDirector scene, DirectorCardCategorySelection dccs)
         {
             int rare = dccs.FindCategoryIndexByName("Rare");
             if (rare != -1)
@@ -149,7 +179,7 @@ namespace WQoL_Gameplay
                 {
                     if (a.cards[i].forbiddenUnlockableDef)
                     {
-                        a.cards[i].selectionWeight = 50;
+                        a.cards[i].selectionWeight = 100;
                     }
                 }
             }
@@ -178,7 +208,7 @@ namespace WQoL_Gameplay
             InfiniteTowerRun itRun = Run.instance.GetComponent<InfiniteTowerRun>();
             if (itRun && itRun.safeWardController)
             {
-                WGQoLMain.log.LogMessage("it tp item back");
+                WGQoLMain.Log.LogMessage("it tp item back");
                 TeleportHelper.TeleportGameObject(item, itRun.safeWardController.transform.position);
                 if (teleportEffectPrefab)
                 {
@@ -214,9 +244,8 @@ namespace WQoL_Gameplay
             }
         }
 
-        public static void TeleportItems(On.RoR2.MapZone.orig_TryZoneStart orig, MapZone self, Collider collider)
+        public static bool TeleportItems(On.RoR2.MapZone.orig_TryZoneStart orig, MapZone self, Collider collider)
         {
-            orig(self, collider);
             if (self.zoneType == MapZone.ZoneType.OutOfBounds)
             {
                 if (IsItem(collider))
@@ -224,25 +253,11 @@ namespace WQoL_Gameplay
                     TeleportItem(collider.gameObject);
                 }
             }
+            return orig(self, collider);
+
         }
 
 
-        public static void LunarTeleporterBaseState_FixedUpdate(On.EntityStates.LunarTeleporter.LunarTeleporterBaseState.orig_FixedUpdate orig, EntityStates.LunarTeleporter.LunarTeleporterBaseState self)
-        {
-            self.fixedAge += self.GetDeltaTime();
-            if (NetworkServer.active)
-            {
-                if (TeleporterInteraction.instance)
-                {
-                    if (TeleporterInteraction.instance.isCharging || TeleporterInteraction.instance.isInFinalSequence)
-                    {
-                        self.genericInteraction.Networkinteractability = Interactability.Disabled;
-                        return;
-                    }
-                    self.genericInteraction.Networkinteractability = self.preferredInteractability;
-                }
-            }
-        }
 
     }
 

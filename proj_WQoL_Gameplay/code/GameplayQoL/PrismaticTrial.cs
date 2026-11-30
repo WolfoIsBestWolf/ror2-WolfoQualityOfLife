@@ -26,12 +26,8 @@ namespace WQoL_Gameplay
             {
                 return;
             };
-            On.RoR2.WeeklyRun.OverrideRuleChoices += WeeklyRun_OverrideRuleChoices;
         }
 
-        private static void WeeklyRun_OverrideRuleChoices(On.RoR2.WeeklyRun.orig_OverrideRuleChoices orig, RoR2.WeeklyRun self, RoR2.RuleChoiceMask mustInclude, RoR2.RuleChoiceMask mustExclude, ulong runSeed)
-        {
-            orig(self, mustInclude, mustExclude, runSeed);
-        }
+        
     }
 }

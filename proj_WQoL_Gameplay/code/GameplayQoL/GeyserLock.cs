@@ -116,7 +116,7 @@ namespace WQoL_Gameplay
             }
             else
             {
-                WGQoLMain.log.LogWarning("IL Failed: TriggerJumpEventGlobally");
+                WGQoLMain.Log.LogError("IL Failed: TriggerJumpEventGlobally");
             }
 
         }

@@ -9,42 +9,53 @@ namespace WolfoQoL_Client.Text
     {
         public static void Start()
         {
-
-
             On.RoR2.PickupPickerController.SetOptionsInternal += ChoicesInName;
-            On.RoR2.UI.PickupPickerPanel.RemovePickupButtonAvailability += UpdateFragmentText;
             On.RoR2.PickupPickerController.RpcHandlePickupSelected += PickupPickerController_RpcHandlePickupSelected;
+        }
+
+        private static void ChoicesInName(On.RoR2.PickupPickerController.orig_SetOptionsInternal orig, PickupPickerController self, PickupPickerController.Option[] newOptions)
+        {
+            orig(self, newOptions);
+            OptionsInPing(self);
         }
 
         private static void PickupPickerController_RpcHandlePickupSelected(On.RoR2.PickupPickerController.orig_RpcHandlePickupSelected orig, PickupPickerController self, int choiceIndex)
         {
             orig(self, choiceIndex);
-            bool isFragment = self.name.StartsWith("Fragment");
-            if (isFragment)
-            {
-                OptionsInPing(self, "AURELIONITE_FRAGMENT_PICKUP_NAME");
-            }
+            OptionsInPing(self);
         }
 
-        private static void UpdateFragmentText(On.RoR2.UI.PickupPickerPanel.orig_RemovePickupButtonAvailability orig, RoR2.UI.PickupPickerPanel self, int pickupOption)
+        public static void OptionsInPing(PickupPickerController self)
         {
-            orig(self, pickupOption);
-            bool isFragment = self.name.StartsWith("Fragment");
-            if (isFragment)
+            if (WConfig.cfgVoidPotential_ItemsInPing.Value == false)
             {
-                OptionsInPing(self.pickerController, "AURELIONITE_FRAGMENT_PICKUP_NAME");
+                return;
             }
-        }
+            string baseToken = string.Empty;
+            if (self.name.StartsWith("Option"))
+            {
+                baseToken = "OPTION_PICKUP_UNKNOWN_NAME";
+            }
+            else if (self.name.StartsWith("Fragment"))
+            {
+                baseToken = "AURELIONITE_FRAGMENT_PICKUP_NAME";
+            }
+            else if (self.name.StartsWith("UltimaPotential"))
+            {
+                baseToken = "ULTIMA_POTENTIAL_PICKUP_NAME";
+            }
+            else
+            {
+                return;
+            }
 
-        public static void OptionsInPing(PickupPickerController self, string baseToken)
-        {
             string NameWithOptions = Language.GetString(baseToken);
             NameWithOptions += "\n(";
             for (int i = 0; i < self.options.Length; i++)
             {
                 string ItemName = "";
                 string Hex = "636363";
-                PickupDef defTemp = self.options[i].pickupIndex.pickupDef;
+                PickupDef defTemp = self.options[i].pickup.pickupIndex.pickupDef;
                 if (defTemp.itemIndex != ItemIndex.None)
                 {
                     ItemName = Language.GetString(ItemCatalog.GetItemDef(defTemp.itemIndex).nameToken);
@@ -76,34 +87,7 @@ namespace WolfoQoL_Client.Text
             self.GetComponent<GenericDisplayNameProvider>().SetDisplayToken(NameWithOptions);
         }
 
-        private static void ChoicesInName(On.RoR2.PickupPickerController.orig_SetOptionsInternal orig, PickupPickerController self, PickupPickerController.Option[] newOptions)
-        {
-            orig(self, newOptions);
-
-            PickupIndexNetworker index = self.GetComponent<PickupIndexNetworker>();
-
-            bool isVoid = self.name.StartsWith("Option");
-            bool isFragment = self.name.StartsWith("Fragment");
-            if (isFragment && WConfig.cfgAurFragment_ItemsInPing.Value)
-            {
-                OptionsInPing(self, "AURELIONITE_FRAGMENT_PICKUP_NAME");
-            }
-            if (isVoid && WConfig.cfgVoidPotential_ItemsInPing.Value)
-            {
-                if (WConfig.cfgVoidPotential_ItemsInPing.Value)
-                {
-                    OptionsInPing(self, "OPTION_PICKUP_UNKNOWN_NAME");
-                }
-                else
-                {
-                    self.GetComponent<GenericDisplayNameProvider>().SetDisplayToken("OPTION_PICKUP_UNKNOWN_NAME");
-                }
-            }
-
-
-
-        }
-
+       
 
 
     }

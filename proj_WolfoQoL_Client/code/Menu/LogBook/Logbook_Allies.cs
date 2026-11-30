@@ -77,7 +77,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: FixNegativeRegenStatNotShowingInLog");
+                Log.LogError("IL Failed: FixNegativeRegenStatNotShowingInLog");
             }
         }
 
@@ -136,7 +136,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: AddOperatorCommand");
+                Log.LogError("IL Failed: AddOperatorCommand");
             }
         }
 

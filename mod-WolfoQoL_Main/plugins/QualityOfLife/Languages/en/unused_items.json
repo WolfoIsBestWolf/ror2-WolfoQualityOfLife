@@ -119,8 +119,8 @@
 			"ITEM_SKULLCOUNTER_DESC": "Proof of a specific kind of kill. Has no direct effect of its own. \nPreviously used for Bandits Desperado skill",
 
 			"ITEM_TEAMSIZEDAMAGEBONUS_NAME": "Team Damage Boost",
-			"ITEM_TEAMSIZEDAMAGEBONUS_PICKUP": "Increase damage per owned minion",
-			"ITEM_TEAMSIZEDAMAGEBONUS_DESC": "Increases <style=cIsDamage>damage</style> by <style=cIsDamage>100% <style=cStack>(+100% per stack)</style></style> for every <style=cIsUtility>minion</style> you own.",
+			"ITEM_TEAMSIZEDAMAGEBONUS_PICKUP": "Increase damage for each member of your team",
+			"ITEM_TEAMSIZEDAMAGEBONUS_DESC": "Increases <style=cIsDamage>damage</style> by <style=cIsDamage>100% <style=cStack>(+100% per stack)</style></style> for every member of the team your are on.",
 
 
 

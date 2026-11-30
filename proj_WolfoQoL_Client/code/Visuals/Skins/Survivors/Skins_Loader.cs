@@ -1,40 +1,25 @@
 ﻿using RoR2;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace WolfoQoL_Client.Skins
 {
     public static class Skins_Loader
     {
-        public static bool[] LoaderFistAllowed;
         public static void Start()
         {
-            SkinDef[] loaderSkins = SkinCatalog.FindSkinsForBody(RoR2Content.BodyPrefabs.LoaderBody.bodyIndex);
-            LoaderFistAllowed = new bool[loaderSkins.Length];
-            LoaderFistAllowed[0] = false;
-            for (int i = 1; i < loaderSkins.Length; i++)
-            {
-                if (!loaderSkins[i].name.Contains("Colossus"))
-                {
-                    LoaderFistAllowed[i] = true;
-                }
-                else
-                {
-                    LoaderFistAllowed[i] = false;
-                }
-            }
+            WolfoLibrary.SkinStuff.LoaderSkinColoredGhosts(
+                Addressables.LoadAssetAsync<SkinDefParams>(key: "RoR2/Base/Loader/skinLoaderAlt_params.asset").WaitForCompletion(),
+                Addressables.LoadAssetAsync<Material>(key: "RoR2/Base/Common/TrimSheets/matTrimsheetConstructionLoaderAlt.mat").WaitForCompletion()
+                );
 
+            WolfoLibrary.SkinStuff.LoaderSkinColoredGhosts(
+                Addressables.LoadAssetAsync<SkinDefParams>(key: "RoR2/Base/Loader/skinLoaderAltSolus_params.asset").WaitForCompletion(),
+                Addressables.LoadAssetAsync<Material>(key: "RoR2/Base/Loader/matLoaderAltSolusGear.mat").WaitForCompletion()
+                );
 
-            //Somehow not a ghost
-            On.EntityStates.Loader.FireHook.SetHookReference += (orig, self, hook) =>
-            {
-                if (LoaderFistAllowed[self.characterBody.skinIndex])
-                {
-                    //hook.transform.GetChild(0).GetComponent<MeshRenderer>().material = self.modelLocator.modelTransform.GetComponent<CharacterModel>().baseRendererInfos[0].defaultMaterial;
-                    hook.transform.GetChild(0).GetComponent<MeshRenderer>().material = self.modelLocator.modelTransform.GetChild(1).GetComponent<SkinnedMeshRenderer>().material;
-                }
-                orig(self, hook);
-            };
         }
+
 
     }
 

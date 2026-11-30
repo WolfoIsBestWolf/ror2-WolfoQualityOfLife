@@ -37,18 +37,21 @@ namespace WolfoQoL_Client.DeathScreen
         public static void CombineStats(On.RoR2.UI.GameEndReportPanelController.orig_AllocateUnlockStrips orig, GameEndReportPanelController self, int count)
         {
             orig(self, count);
-            for (int j = 0; j < self.statStrips.Count; j++)
+            DeathScreenExpanded extras = self.GetComponent<DeathScreenExpanded>();
+            if (extras.isLogRunReport == false)
             {
-                if (self.statStrips[j] != null)
+                for (int j = 0; j < self.statStrips.Count; j++)
                 {
-                   self.statStrips[j].name = self.statsToDisplay[j];
-                   if (StatDef.Find(self.statsToDisplay[j]) == null)
-                   {
-                       self.statStrips[j].SetActive(false);
-                   }
+                    if (self.statStrips[j] != null)
+                    {
+                        self.statStrips[j].name = self.statsToDisplay[j];
+                        if (StatDef.Find(self.statsToDisplay[j]) == null)
+                        {
+                            self.statStrips[j].SetActive(false);
+                        }
+                    }
                 }
             }
-            DeathScreenExpanded extras = self.GetComponent<DeathScreenExpanded>();
             if ( extras.compactedStats == false && extras.isLogRunReport == false)
             {
                 extras.compactedStats = true;

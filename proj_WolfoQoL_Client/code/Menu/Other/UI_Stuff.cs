@@ -5,8 +5,10 @@ using RoR2.UI;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
+using Mono.Cecil.Cil;
 
 namespace WolfoQoL_Client
 {
@@ -67,6 +69,66 @@ namespace WolfoQoL_Client
             }
 
             On.RoR2.UI.CurrentDifficultyIconController.Start += CurrentDifficultyIconController_Start;
+
+            #region Inspect from main ItemInventory
+            //Can randomly prevent the player from moving so probably not for now
+            /*
+            GameObject HUDSimple = Addressables.LoadAssetAsync<GameObject>(key: "d79990e6848003d438cabcf79e7e5bf7").WaitForCompletion();
+            GameObject ItemIcon = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/UI/ItemIcon.prefab").WaitForCompletion();
+            GameObject ItemIconScoreboard_InGame = Addressables.LoadAssetAsync<GameObject>(key: "0e5858fe9474e5b469269333ab52fe03").WaitForCompletion();
+            //ItemIconScoreboard_InGame.GetComponent<HGButton>().onSelect = new UnityEngine.Events.UnityEvent();
+
+            Transform ScoreboardPanel = HUDSimple.transform.Find("MainContainer/ScoreboardPanel");
+            Transform ItemInventoryDisplay = HUDSimple.transform.Find("MainContainer/MainUIArea/SpringCanvas/TopCenterCluster/ItemInventoryDisplayRoot/ItemInventoryDisplay");
+            ItemInventoryDisplay.gameObject.AddComponent<InspectPanelProvider>()._inspectPanel = ScoreboardPanel.GetComponent<InspectPanelProvider>()._inspectPanel;
+
+            ItemIcon.AddComponent<InspectPanelLocator>();
+            ItemIcon.AddComponent<UIInputPassthrough>().OnlyAllowMovement = true;
+            HGButton button = ItemIcon.AddComponent<HGButton>();
+            button.targetGraphic = button.GetComponentInChildren<Graphic>();
+            button.onClick.m_PersistentCalls.AddListener(
+                     new PersistentCall
+                     {
+                         m_Target = ItemIcon.GetComponent<ItemIcon>(),
+                         m_MethodName = "ItemClicked",
+                         m_Mode = PersistentListenerMode.Void
+                     });
+
+            button.colors = new ColorBlock
+            {
+                normalColor = button.targetGraphic.color,
+                highlightedColor = button.targetGraphic.color,
+                pressedColor = button.targetGraphic.color,
+                selectedColor = button.targetGraphic.color,
+                disabledColor = button.targetGraphic.color,
+                colorMultiplier = 1,
+            };
+            */
+            #endregion
+
+            IL.RoR2.UI.CursedBookSpellSlotIcon.Update += RemoveUsless0WhenEmpty;
+        }
+
+        private static void RemoveUsless0WhenEmpty(ILContext il)
+        {
+            ILCursor c = new ILCursor(il);
+            if (c.TryGotoNext(MoveType.Before,
+                x => x.MatchCallvirt("UnityEngine.GameObject", "SetActive")))
+            {
+                c.Emit(OpCodes.Ldarg_0);
+                c.EmitDelegate<System.Func<bool, CursedBookSpellSlotIcon, bool>>((active, self) =>
+                {
+                    if (self.spellSlot.isConsumed)
+                    {
+                        return false;
+                    }
+                    return active;
+                });
+            }
+            else
+            {
+                Log.LogError("IL Failed: RemoveUsless0WhenEmpty");
+            }
         }
 
         private static void CurrentDifficultyIconController_Start(On.RoR2.UI.CurrentDifficultyIconController.orig_Start orig, CurrentDifficultyIconController self)
@@ -93,27 +155,6 @@ namespace WolfoQoL_Client
 
             }
         }
-
-        /*private static void CursedBookExtraDisplay_UpdateSelectionIndicator(ILContext il)
-        {
-            ILCursor c = new ILCursor(il);
-            if (c.TryGotoNext(MoveType.After,
-                x => x.MatchCall("RoR2.UI.CursedBookExtraDisplay", "CalcIconAlpha")))
-            {
-                c.EmitDelegate<System.Func<float, float>>((alpha) =>
-                {
-                    if (alpha < 0.5f)
-                    {
-                        return 0.5f;
-                    }
-                    return alpha;
-                });
-            }
-            else
-            {
-                Log.LogWarning("IL Failed: CursedBookExtraDisplay_UpdateSelectionIndicator");
-            }
-        }*/
 
         private static void AddDevotedLemurians(On.RoR2.UI.ScoreboardController.orig_Rebuild orig, ScoreboardController self)
         {
@@ -202,7 +243,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: ScoreboardForDeadPeopleToo");
+                Log.LogError("IL Failed: ScoreboardForDeadPeopleToo");
             }
 
         }

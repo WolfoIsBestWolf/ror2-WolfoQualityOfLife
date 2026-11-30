@@ -96,7 +96,6 @@ namespace WolfoQoL_Client
                 Log.LogWarning("Disabled Mod for Test");
                 return;
             }
-
             //Generally Host send -> Host recieve always works fine for these messages
             //Just obviously a lot of this expects Host given info and will not work on Clients alone
             //So work arounds can be added

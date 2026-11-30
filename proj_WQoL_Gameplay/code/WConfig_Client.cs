@@ -11,28 +11,40 @@ namespace WQoL_Gameplay
     public class WConfig
     {
 
-        public static ConfigFile ConfigFile_Client = new ConfigFile(Paths.ConfigPath + "\\Wolfo.WolfoQoL_Gameplay.cfg", true);
+        public static ConfigFile ConfigFile = new ConfigFile(Paths.ConfigPath + "\\Wolfo.WolfoQoL_Gameplay.cfg", true);
 
 
         //public static ConfigEntry<bool> CancelGeyserLock_Jump;
         //public static ConfigEntry<bool> CancelGeyserLock_Skill;
-        public static ConfigEntry<bool> ItemsTeleport;
+        public static ConfigEntry<bool> cfgTeleportItems;
+        public static ConfigEntry<bool> cfgTeleportDrones;
         public static ConfigEntry<bool> cfgLava;
-        public static ConfigEntry<bool> cfgRedWhip;
+        //public static ConfigEntry<bool> cfgRedWhip;
 
         public static ConfigEntry<EclipseArtifact> EclipseAllowArtifacts;
         public static ConfigEntry<bool> cfgPrismatic;
 
+
+
+
+        public static ConfigEntry<bool> EclipseAllowArtifactWorld;
+        public static ConfigEntry<bool> EclipseAllowMS;
+        public static ConfigEntry<bool> EclipseAllowBeads;
+        public static ConfigEntry<bool> EclipseAllowEndDLC1;
+        public static ConfigEntry<bool> EclipseAllowEndDLC2;
+        public static ConfigEntry<bool> EclipseAllowEndDLC3;
+        public static ConfigEntry<bool> EclipseAllowEndDLC4;
+
         public enum EclipseArtifact
         {
             Off,
-            Blacklist,
+            NoCommand,
             All,
         }
 
         public static void Start()
         {
-            WGQoLMain.log.LogMessage("WQoL InitConfig");
+            WGQoLMain.Log.LogMessage("WQoL InitConfig");
 
             InitConfig();
 
@@ -42,6 +54,53 @@ namespace WQoL_Gameplay
 
         public static void InitConfig()
         {
+            #region Eclipse
+            EclipseAllowBeads = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Beads of Fealty",
+                true,
+                "Allow Beads of Fealty to drop in Eclipse runs."
+            );
+            EclipseAllowMS = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Moment Fractured",
+                true,
+                "Allow the Celestial Portal to spawn in Eclipse runs."
+            );
+            EclipseAllowArtifactWorld = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Bulwarks Ambry",
+                true,
+                "Allows travel to Bulwark's Ambry in Eclipse runs."
+            );
+            EclipseAllowEndDLC1 = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Void Locus",
+                true,
+                "Allow Void Locust Portals to spawn in Eclipse runs."
+            );
+            EclipseAllowEndDLC2 = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Prime Meridian ending",
+                true,
+                "Allows you to win Eclipse runs after defeating False Son."
+            );
+            EclipseAllowEndDLC3 = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Solus Heart ending",
+                true,
+                "Allows you to win Eclipse runs after defeating Solus Heart."
+            );
+            EclipseAllowEndDLC4 = ConfigFile.Bind(
+                "Eclipse",
+                "Allow Anima Harvester ending",
+                true,
+                "Allows you to win Eclipse runs after defeating Anima Harvester."
+            );
+
+
+
+            #endregion
 
             /* CancelGeyserLock_Jump = ConfigFile_Client.Bind(
                  "Other",
@@ -55,36 +114,42 @@ namespace WQoL_Gameplay
                  true,
                  "Using utility skills unlocks air movement if locked by Geyser."
              );*/
-            ItemsTeleport = ConfigFile_Client.Bind(
+            cfgTeleportDrones = ConfigFile.Bind(
                 "Main",
-                "Items Teleport",
+                "Teleport off-map Items",
                 true,
-                "Items and Dead Drones will teleport if they fall of the map."
+                "Items will teleport if they fall of the map."
             );
-            EclipseAllowArtifacts = ConfigFile_Client.Bind(
-                "Game",
+            cfgTeleportDrones = ConfigFile.Bind(
+                 "Main",
+                 "Teleport dead Drones",
+                 true,
+                 "Dead drones will teleport if they fall of the map."
+             );
+            EclipseAllowArtifacts = ConfigFile.Bind(
+                "Eclipse",
                 "Eclipse Artifacts",
-                EclipseArtifact.Blacklist,
+                EclipseArtifact.NoCommand,
                 "Allows some artifacts to be voted for in Eclipse.\nJust ones that are purely challenge or variety. (And are compatible with the mode).\n\nOption to enable most artifacts if desired."
             );
-            cfgPrismatic = ConfigFile_Client.Bind(
-            "Game",
-            "Prismatic Trials",
-           true,
-            "Allow Prismatic Trials during modded"
-        );
-            cfgLava = ConfigFile_Client.Bind(
+            cfgPrismatic = ConfigFile.Bind(
                 "Main",
-                "Lava Consistency",
+                "Prismatic Trials",
                 true,
-                "Makes damage for player-allies 2%, like enemies. Instead of 10%, which is intended for players only.\n\nLava can make things like Devotion borderline unplayable"
+                "Allow Prismatic Trials during modded."
             );
-            cfgRedWhip = ConfigFile_Client.Bind(
+            cfgLava = ConfigFile.Bind(
+                "Main",
+                "Lava Damage Consistency",
+                true,
+                "Makes damage for minions 2% instead of 10%, which matches what enemies take.\n\nPrimarily done for Artifact of Devotion"
+            );
+            /*cfgRedWhip = ConfigFile.Bind(
                 "Main",
                 "Red Whip Consistency",
                 true,
                 "More non damaging moves no longer put you into combat.\n\nREX Util\nLoader Secondary\nRailgunner Zoom"
-            );
+            );*/
 
 
         }
@@ -102,7 +167,7 @@ namespace WQoL_Gameplay
 
             };
 
-            var entries = ConfigFile_Client.GetConfigEntries();
+            var entries = ConfigFile.GetConfigEntries();
             //WGQoLMain.log.LogMessage("Config Values Total : " + entries.Length);
             //WGQoLMain.log.LogMessage("Config Values Reset : " + (resetB.Count));
             foreach (ConfigEntryBase entry in entries)
@@ -126,7 +191,7 @@ namespace WQoL_Gameplay
                 }
                 else
                 {
-                    WGQoLMain.log.LogWarning("Could not add config " + entry.Definition.Key + " of type : " + entry.SettingType);
+                    WGQoLMain.Log.LogWarning("Could not add config " + entry.Definition.Key + " of type : " + entry.SettingType);
                 }
             }
 

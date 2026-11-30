@@ -230,6 +230,7 @@ namespace WolfoQoL_Client
             #region Bazaar & Moon
             pingIconDict.Add("LunarShopTerminal", Load("ChestLunarIcon"));
             pingIconDict.Add("LunarCauldron,", Load("LunarCauldron"));
+            pingIconDict.Add("PageDieCauldron", Load("LunarCauldron"));
             //pingIconDict.Add("LunarRecycler", ExclamationIcon);
             pingIconDict.Add("SeerStation", Load("LunarSeer"));
             //pingIconDict.Add("LockedMage", Load(""));
@@ -286,6 +287,7 @@ namespace WolfoQoL_Client
             SetAllIcons("19deacd9e155c044595f2c344e110dde", LegacyResourcesAPI.Load<Sprite>("textures/miscicons/texInventoryIconOutlined")); //Chest1
             SetAllIcons("f460ead3fd64fe0408ec760850cf3301", "ChestLargeIcon"); //Chest2
             SetAllIcons("e4f9d194b928e2943962a39ad25cc9b7", "ChestLegendaryIcon"); //GoldChest
+            SetAllIcons("b240d9f9680c3f248a75a09af8f156ff", "ChestLegendaryIcon"); //GoldChestSad
 
             SetAllIcons("7886981945e868f43852dfd0a6832ae2", "ChestCategoryDamage");
             SetAllIcons("624679952282b144a8ad63c93b0d8abc", "ChestCategoryHealing");
@@ -416,6 +418,7 @@ namespace WolfoQoL_Client
             SetAllIcons("b2eb207c2edb18b459a03c271b97be17", "LunarCauldron");
             SetAllIcons("277e9808d2bf40f45a4732c2ef8a5070", "LunarCauldron");
             SetAllIcons("205b0f1b9c2a8de47945946eca80e564", "LunarCauldron");
+            SetAllIcons("af31b5709f21f0c4289bf08263460350", "LunarCauldron"); //PageDie
 
         }
 

@@ -177,7 +177,7 @@ namespace WolfoQoL_Client
                     WrongGeyser.GetChild(0).GetComponent<MeshRenderer>().material = CorrectGeyser;
                     WrongGeyser.GetChild(1).GetComponent<MeshRenderer>().material = CorrectGeyser;
                     break;
-                case "helminthroost":
+                /*case "helminthroost":
                     if (WConfig.cfgHelminthLightingFix.Value > WConfig.Helminth.Off)
                     {
                         GameObject ppAmb = GameObject.Find("/HOLDER: Lighting/Weather, Helminthroost/PP + Amb");
@@ -194,7 +194,7 @@ namespace WolfoQoL_Client
                             PP.priority = 2.1f;
                         }
                     }
-                    break;
+                    break;*/
                 case "moon2":
                     GameObject Elevators = GameObject.Find("/HOLDER: Elevators");
                     if (Elevators)

@@ -64,7 +64,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: SortBossEquip2");
+                Log.LogError("IL Failed: SortBossEquip2");
             }
         }
 

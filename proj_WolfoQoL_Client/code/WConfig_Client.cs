@@ -21,7 +21,6 @@ namespace WolfoQoL_Client
         public static ConfigEntry<bool> RealTimeTimer;
         public static ConfigEntry<bool> DC_RealTimeTimerStat;
 
-        public static ConfigEntry<Helminth> cfgHelminthLightingFix;
         public static ConfigEntry<bool> cfgSofterShadows;
 
         //public static ConfigEntry<bool> cfgTempItemCyanStack;
@@ -79,6 +78,8 @@ namespace WolfoQoL_Client
         //public static ConfigEntry<bool> cfgSkinMakeBlightedAcrid;
 
         public static ConfigEntry<bool> cfgSkinOperatorAltChirp;
+        public static ConfigEntry<bool> cfgSkinEnforcerGuns;
+        public static ConfigEntry<bool> cfgSkinArtificerEarth;
 
 
         //OjbectiveStuff
@@ -110,6 +111,7 @@ namespace WolfoQoL_Client
         public static ConfigEntry<bool> cfgMessageDevotion;
 
         //Reminders
+        public static ConfigEntry<bool> cfgRemindersOther;
 
         public static ConfigEntry<bool> cfgReminder_Halcyon;
         public static ConfigEntry<bool> cfgReminder_AccessNode;
@@ -157,19 +159,14 @@ namespace WolfoQoL_Client
             WhenHex,
             Always
         }
-        public enum Helminth
+      
+        /*public enum AllyExpands
         {
             Off,
-            Brighter,
-            UnusedOrange
-        }
-        /*public enum AllyExpands
-{
-    Off,
-    EngiTurret,
-    Orbs,
-    All,
-}*/
+            EngiTurret,
+            Orbs,
+            All,
+        }*/
         public enum MainMenuTheme
         {
             Default,
@@ -242,7 +239,6 @@ namespace WolfoQoL_Client
         public static ConfigEntry<bool> cfgColorVoids;
 
         //public static ConfigEntry<bool> cfgBrokenDroneVisual;
-        public static ConfigEntry<bool> ArtifactOutline;
         public static ConfigEntry<bool> cfgBuff_RepeatColors;
         public static ConfigEntry<bool> cfgFragmentColor;
         public static ConfigEntry<bool> cfgFragmentSheen;
@@ -453,6 +449,12 @@ namespace WolfoQoL_Client
               "(Quality) Collectors Compulsion",
               true,
               "Reminder for Quality Collectors Compulsion in QualityMod, to open the golden stat up barrel that spawns."
+            );
+            cfgRemindersOther = ConfigFile_Client.Bind(
+              "Reminders",
+              "Miscellaneous Objectives",
+              true,
+              "Objectives for:\n-Killing the Aqueduct Elder Lemurians after the door is opened.\n-Artifact Trials\n-Moment Fractured\n-Remaining Trial Time in Nkuhana Trials."
             );
 
 
@@ -689,12 +691,6 @@ namespace WolfoQoL_Client
 
             #region Visuals
 
-            cfgHelminthLightingFix = ConfigFile_Client.Bind(
-               "Visuals",
-               "Brighter Helminth Hatchery",
-               Helminth.Brighter,
-               "Change Helminths lighting to be a bit brigther, or to the unused much warmer and brighter variant."
-           );
             cfgSofterShadows = ConfigFile_Client.Bind(
                "Visuals",
                "Brighter Shadows",
@@ -763,16 +759,11 @@ namespace WolfoQoL_Client
             );
             cfgVoidPotential_ItemsInPing = ConfigFile_Client.Bind(
                 "Text",
-                "Void Potential contents in Ping",
+                "Potentials contents in Ping",
                 true,
-                "When pinged, the items inside will be in the ping message. Requested for more easy sharing in Simulacrum"
+                "When pinged, the items inside a Void Potential, Aurelionite Framgent or Echoing Essence will be in the ping message.\n\n\nRequested for more easy sharing in Simulacrum"
              );
-            cfgAurFragment_ItemsInPing = ConfigFile_Client.Bind(
-                "Text",
-                "Aurelionite Fragment contents in Ping",
-                true,
-                "When pinged, the items inside will be in the ping message."
-             );
+           ;
             cfgPlayerPing = ConfigFile_Client.Bind(
                 "Text",
                 "Player Ping",
@@ -965,6 +956,12 @@ namespace WolfoQoL_Client
                 true,
                 "Recolors Chirp to match the colors of the mastery skin." + RestartNotif
             );
+            cfgSkinEnforcerGuns = ConfigFile_Client.Bind(
+                "Skins",
+                "Enforcer Gun Recolors",
+                true,
+                "Recolors Enforcer's Gun on alt skins to match the colors of the mastery/lynx skin." + RestartNotif
+            );
             cfgSkinEngiHarpoons = ConfigFile_Client.Bind(
                "Skins",
                "Skinned Engi Harpoons",
@@ -976,6 +973,12 @@ namespace WolfoQoL_Client
                 "Smaller Skin Fixes",
                 true,
                 "REX uses colored vines when moving\nFixes Alt Engi turrets looking wrong\nMulT power mode cylinders will be skinned\nLoader m2 hand will be skinned"
+            );
+            cfgSkinArtificerEarth = ConfigFile_Client.Bind(
+                "Skins",
+                "Browner Tectonic Blast",
+                true,
+                "Replaces all leftover ice particles and colors from Tectonic Blast with brown ones."
             );
             SulfurPoolsSkin = ConfigFile_Client.Bind(
                "Skins",
@@ -1037,15 +1040,6 @@ namespace WolfoQoL_Client
                 "Interactable highlight will be blue instead of red."
             );
 
-
-
-
-            ArtifactOutline = ConfigFile_Client.Bind(
-                "Other",
-                "Artifact Outline",
-                false,
-                "Should Artifact Pickups in the Artifact World have a purple (Artifact Color) outline."
-            );
 
 
             #endregion

@@ -7,10 +7,11 @@ namespace WQoL_Gameplay
 
         public static void BetterRedWhipCheck()
         {
-            if (!WConfig.cfgRedWhip.Value)
+            return;
+            /*if (!WConfig.cfgRedWhip.Value)
             {
                 return;
-            }
+            }*/
 
             //Commando
             //Huntress

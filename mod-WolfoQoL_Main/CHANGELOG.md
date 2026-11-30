@@ -1,9 +1,24 @@
 ```
+v5.2.6
+
+Made 'Nautlius'/HC Engi Skin's Eye's Glow, like his turrets.
+Recolored Enforcer Skin's Gun's on his alt skins. (Nothing special)
+Replaced all ice effects on Artificers Tectonic Blast effects with brown or earth ones. (Still looks really bad)
+
+Echoing Essence now also display it's contents when pinged.
+Recolored Milky Chrysalis speed buff.
+Removed "0" from page spells if you're out of uses but have multiple pages.
+Fixed Loader Hook breaking on alt skins.
+Fixed Quality Collectors Barrel reminder not disappearing when starting major boss fights.
+Removed Helminth lighting tweak, due to official lighting change.
+```
+```
 v5.2.5
 Survivor loadout inspectable in scoreboard.
 * Re-read what your abilities do.
 ** Keywords when hovering/as tooltips.
 * Check what other people are using directly.
+Difficulty Tooltip when hovering over difficulty symbol.
 
 Made real time timer less transparent.
 Fixed real time timer open state being inverted.
@@ -20,7 +35,7 @@ Animal Portal reminder post TP if you hit the gong.
 Dark Alchemy and Dream Crucible message should now work for modded-to-unmoddedHost.
 Fixed Treasure reminders often not appearing for high lag clients.
 Fixed Drone Combining message not working on clients.
-Fixed Halcyon Objective % being off for clients.  
+Fixed Halcyon Objective % using gold not scaled with time for clients.  
 Fixed Hallowed Shrine objective not being cleared for clients.
 Fixed "Real Time Stat on death screen" config not working without also enabling other extra stat config.
 Equipment loss message should be less prone to be wrong in modded-to-unmoddedHost.

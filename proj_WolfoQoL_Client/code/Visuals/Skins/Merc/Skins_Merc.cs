@@ -112,17 +112,20 @@ namespace WolfoQoL_Client.Skins
                 ColorThisMerc mercColor = model.body.gameObject.EnsureComponent<ColorThisMerc>();
                 if (red || ss2)
                 {
-                    mercColor.ThisColorEnum = MercColors.Red;
+                    mercColor.ThisColor = (int)MercColors.Red;
                 }
                 else if (green)
                 {
-                    mercColor.ThisColorEnum = MercColors.Green;
+                    mercColor.ThisColor = (int)MercColors.Green;
                 }
                 else if (pink)
                 {
-                    mercColor.ThisColorEnum = MercColors.Pink;
+                    mercColor.ThisColor = (int)MercColors.Pink;
                 }
-                mercColor.ThisColor = (int)mercColor.ThisColorEnum;
+                else
+                {
+                    mercColor.ThisColor = (int)MercColors.Blue;
+                }
             }
 
             if (childLocator == null)

@@ -271,7 +271,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: Sale Star Range");
+                Log.LogError("IL Failed: Sale Star Range");
             }
         }
 

@@ -40,34 +40,6 @@ namespace WolfoQoL_Client.Skins
         }
 
 
-        private static void BlightedOrbEffect_HostOnly(ILContext il)
-        {
-            ILCursor c = new ILCursor(il);
-            if (c.TryGotoNext(MoveType.After,
-            x => x.MatchLdstr("Prefabs/Effects/OrbEffects/CrocoDiseaseOrbEffect")))
-            {
-                c.Emit(OpCodes.Ldarg_0);
-                c.EmitDelegate<Func<string, RoR2.Orbs.LightningOrb, string>>((target, orb) =>
-                {
-                   if (orb.damageType == DamageType.BlightOnHit)
-                   {
-                       //Technically should also activae Impact here, but probably fine;
-                       EffectReplacer.Activate(CrocoDiseaseOrbEffect, 1);
-                   }
-                   else
-                   {
-                       EffectReplacer.Activate(CrocoDiseaseOrbEffect, 0);
-                   }
-                   return target;
-                });
-            }
-            else
-            {
-                Log.LogWarning("IL Failed: Blight: IL.RoR2.Orbs.LightningOrb.Begin");
-            }
-        }
-
-
 
 
         private static void AcridBlight_M3_Start(On.EntityStates.Croco.BaseLeap.orig_OnEnter orig, BaseLeap self)

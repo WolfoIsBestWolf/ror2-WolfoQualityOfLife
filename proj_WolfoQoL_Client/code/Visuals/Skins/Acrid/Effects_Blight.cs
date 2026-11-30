@@ -92,6 +92,7 @@ namespace WolfoQoL_Client.Skins
             GameObject CrocoChainableFistEffect = Addressables.LoadAssetAsync<GameObject>(key: "RoR2/Base/Croco/CrocoChainableFistEffect.prefab").WaitForCompletion();
 
 
+            Texture2D texRampCrocoDiseaseDark = Addressables.LoadAssetAsync<Texture2D>(key: "RoR2/Base/Common/ColorRamps/texRampCrocoDiseaseDark.png").WaitForCompletion();
             Texture2D texRampCrocoDiseaseBlight = Assets.Bundle.LoadAsset<Texture2D>("Assets/WQoL/SkinRamps/texRampCrocoDiseaseBlight.png");
             Texture2D texRampCrocoDiseaseDarkDark = Assets.Bundle.LoadAsset<Texture2D>("Assets/WQoL/SkinRamps/texRampCrocoDiseaseDarkDark.png");
             Texture2D texRampCrocoDiseaseBlightAlt = Assets.Bundle.LoadAsset<Texture2D>("Assets/WQoL/SkinRamps/texRampCrocoDiseaseBlightAlt.png");
@@ -266,24 +267,18 @@ namespace WolfoQoL_Client.Skins
             matCrocoBiteDiseasedBlight = UnityEngine.Object.Instantiate(CrocoBiteEffectBlight.transform.GetChild(0).GetComponent<ParticleSystemRenderer>().materials[0]);
             matCrocoBiteDiseasedBlight.name = "matCrocoBiteDiseasedBlight";
             matCrocoBiteDiseasedBlight.SetTexture("_RemapTex", texRampCrocoDiseaseBlightAlt);
-            //matCrocoBiteDiseasedBlight.SetColor("_TintColor", new Color32(222, 98, 255, 255));
-            matCrocoBiteDiseasedBlight.SetColor("_TintColor", new Color(1.63f, 0.8f, 1.52f, 1));
-            //matCrocoBiteDiseasedBlight.SetColor("_TintColor", new Color32(255, 98, 222, 255));
-            //matCrocoBiteDiseasedBlight.SetColor("_TintColor", new Color32(200, 98, 225, 255));
+            matCrocoBiteDiseasedBlight.SetColor("_TintColor", new Color(1.63f, 0.8f, 1.52f, 1)); 
+            //Vanilla: 0.5152 1.7416 0.3861 1
             //
             matCrocoDiseaseHeadBlight = UnityEngine.Object.Instantiate(CrocoDiseaseGhostBlight.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().materials[0]);
             matCrocoDiseaseHeadBlight.name = "matCrocoDiseaseHeadBlight";
             matCrocoDiseaseHeadBlight.SetTexture("_RemapTex", texRampCrocoDiseaseDarkDark);
-            matCrocoDiseaseHeadBlight.SetColor("_TintColor", new Color(2.5f, 1.5f, 1.5f, 1f));
+            matCrocoDiseaseHeadBlight.SetColor("_TintColor", new Color(1.5f, 1f, 1f, 1f)); //(2.5f, 1.5f, 1.5f, 1f));
             //
             matCrocoGooDecalBlight = UnityEngine.Object.Instantiate(CrocoLeapAcid_GhostBlight.transform.GetChild(0).GetChild(0).GetComponent<ThreeEyedGames.Decal>().Material);
             matCrocoGooDecalBlight.name = "matCrocoGooDecalBlight";
             matCrocoGooDecalBlight.color = new Color(2f, 0.5f, 1.8f, 1.1f);
-            //matCrocoGooDecalBlight.SetColor("_EmissionColor", new Color(1.3f, 1.3f, 1.3f, 1f));
-            //matCrocoGooDecalBlight.SetColor("_TintColor", new Color(1.3f, 1.3f, 1.3f, 1f));
-            //matCrocoGooDecalBlight.color = new Color(1, 1f, 1);
-            //matCrocoGooDecalBlight.SetTexture("_RemapTex", texRampCrocoDiseaseBlightAlt);
-            //
+
 
             //Slash Blight
 

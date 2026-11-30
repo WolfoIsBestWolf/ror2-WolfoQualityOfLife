@@ -64,7 +64,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: PlayerPingsILPart2");
+                Log.LogError("IL Failed: PlayerPingsILPart2");
             }
 
 
@@ -114,7 +114,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: PlayerPingsIL");
+                Log.LogError("IL Failed: PlayerPingsIL");
             }
             c.TryGotoNext(MoveType.Before,
                x => x.MatchLdarg(0),
@@ -133,7 +133,7 @@ namespace WolfoQoL_Client
             }
             else
             {
-                Log.LogWarning("IL Failed: PlayerPingsILPart2");
+                Log.LogError("IL Failed: PlayerPingsILPart2");
             }
 
             */

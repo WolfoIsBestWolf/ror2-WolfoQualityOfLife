@@ -68,7 +68,7 @@ namespace WolfoQoL_Client.Reminders
         private static void TrialPortalObjectives(On.EntityStates.NkuhanaChest.OpenPageReward.orig_OnEnter orig, EntityStates.NkuhanaChest.OpenPageReward self)
         {
             orig(self);
-            if (WConfig.cfgRemindersPortal.Value)
+            if (WConfig.cfgRemindersOther.Value)
             {
                 GameObject holder = ClassicStageInfo.instance.gameObject;
                 GameObject More = new GameObject("TrialObjectiveTrial");

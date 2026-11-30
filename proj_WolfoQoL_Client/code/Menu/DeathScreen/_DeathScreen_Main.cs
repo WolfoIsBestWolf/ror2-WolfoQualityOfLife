@@ -69,7 +69,7 @@ namespace WolfoQoL_Client.DeathScreen
             }
             else
             {
-                Log.LogWarning("IL Failed: GameEndReportPanelController_SetPlayerInfo");
+                Log.LogError("IL Failed: GameEndReportPanelController_SetPlayerInfo");
             }
         }
 

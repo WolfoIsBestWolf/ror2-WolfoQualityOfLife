@@ -25,84 +25,86 @@ namespace WolfoQoL_Client.Reminders
             switch (self.sceneDef.baseSceneName)
             {
                 case "goolake":
-                    GameObject DoorIsOpenedEffect = GameObject.Find("/HOLDER: Secret Ring Area Content/Entrance/GLRuinGate/DoorIsOpenedEffect/");
-                    GameObject RingEventController = GameObject.Find("/HOLDER: Secret Ring Area Content/ApproxCenter/RingEventController/");
-                    GenericObjectiveProvider objective = DoorIsOpenedEffect.AddComponent<GenericObjectiveProvider>();
-                    objective.objectiveToken = "OBJECTIVE_DESERT_ELDERS";
-                    var Event = RingEventController.GetComponent<OnPlayerEnterEvent>();
-                    UnityEngine.Events.PersistentCall newCall = new UnityEngine.Events.PersistentCall
+                    if (WConfig.cfgRemindersOther.Value)
                     {
-                        m_Target = objective,
-                        m_MethodName = "Destroy",
-                        m_Mode = UnityEngine.Events.PersistentListenerMode.Object,
-                        m_Arguments = new UnityEngine.Events.ArgumentCache
+                        GameObject DoorIsOpenedEffect = GameObject.Find("/HOLDER: Secret Ring Area Content/Entrance/GLRuinGate/DoorIsOpenedEffect/");
+                        GameObject RingEventController = GameObject.Find("/HOLDER: Secret Ring Area Content/ApproxCenter/RingEventController/");
+                        GenericObjectiveProvider objective = DoorIsOpenedEffect.AddComponent<GenericObjectiveProvider>();
+                        objective.objectiveToken = "OBJECTIVE_DESERT_ELDERS";
+                        var Event = RingEventController.GetComponent<OnPlayerEnterEvent>();
+                        UnityEngine.Events.PersistentCall newCall = new UnityEngine.Events.PersistentCall
                         {
-                            m_ObjectArgument = objective
-                        }
-                    };
-                    Event.onPlayerEntered.m_PersistentCalls.AddListener(newCall);
+                            m_Target = objective,
+                            m_MethodName = "Destroy",
+                            m_Mode = UnityEngine.Events.PersistentListenerMode.Object,
+                            m_Arguments = new UnityEngine.Events.ArgumentCache
+                            {
+                                m_ObjectArgument = objective
+                            }
+                        };
+                        Event.onPlayerEntered.m_PersistentCalls.AddListener(newCall);
+
+                    }
 
                     break;
                 case "artifactworld":
                 case "artifactworld01":
                 case "artifactworld02":
                 case "artifactworld03":
-                    GameObject ArtifactDisplay = GameObject.Find("/ArtifactDisplay/SetpiecePickup");
-                    if (ArtifactDisplay == null)
+                    if (WConfig.cfgRemindersOther.Value)
                     {
-                        ArtifactDisplay = GameObject.Find("/HOLDER: Design/ArtifactDisplay/SetpiecePickup");
-                    }
-                    GenericPickupController pickup = ArtifactDisplay.GetComponent<GenericPickupController>();
-                    string artifactname = "ArtifactIndex.None";
-                    if (pickup.pickup.pickupIndex == PickupIndex.none)
-                    {
-                        pickup.pickup = new UniquePickup
+                        GameObject ArtifactDisplay = GameObject.Find("/ArtifactDisplay/SetpiecePickup");
+                        if (ArtifactDisplay == null)
                         {
-                            pickupIndex = PickupCatalog.FindPickupIndex(RoR2Content.Items.BoostHp.itemIndex)
-                        };
-                    }
-                    else if (pickup.pickup.pickupIndex != PickupIndex.none)
-                    {
-                        ArtifactDef tempartifactdef = ArtifactCatalog.GetArtifactDef(pickup.pickup.pickupIndex.pickupDef.artifactIndex);
-                        if (tempartifactdef)
+                            ArtifactDisplay = GameObject.Find("/HOLDER: Design/ArtifactDisplay/SetpiecePickup");
+                        }
+                        GenericPickupController pickup = ArtifactDisplay.GetComponent<GenericPickupController>();
+                        string artifactname = "ArtifactIndex.None";
+                        if (pickup.pickup.pickupIndex == PickupIndex.none)
                         {
-                            artifactname = Language.GetString(tempartifactdef.nameToken);
-                            String[] spltis = artifactname.Split(" ");
-                            if (spltis.Length > 0)
+                            pickup.pickup = new UniquePickup
                             {
-                                artifactname = spltis[spltis.Length - 1];
-                                Log.LogMessage(artifactname);
+                                pickupIndex = PickupCatalog.FindPickupIndex(RoR2Content.Items.BoostHp.itemIndex)
+                            };
+                        }
+                        else if (pickup.pickup.pickupIndex != PickupIndex.none)
+                        {
+                            ArtifactDef tempartifactdef = ArtifactCatalog.GetArtifactDef(pickup.pickup.pickupIndex.pickupDef.artifactIndex);
+                            if (tempartifactdef)
+                            {
+                                artifactname = Language.GetString(tempartifactdef.nameToken);
+                                String[] spltis = artifactname.Split(" ");
+                                if (spltis.Length > 0)
+                                {
+                                    artifactname = spltis[spltis.Length - 1];
+                                    Log.LogMessage(artifactname);
+                                }
                             }
                         }
-                        if (WConfig.ArtifactOutline.Value == true)
-                        {
-                            Highlight tempartifact = pickup.gameObject.GetComponent<Highlight>();
-                            tempartifact.pickupState = pickup.pickup;
-                            tempartifact.highlightColor = Highlight.HighlightColor.pickup;
-                            tempartifact.isOn = true;
-                        }
+                        pickup.gameObject.AddComponent<GenericObjectiveProvider>().objectiveToken = string.Format(Language.GetString("OBJECTIVE_ARTIFACT_TRIAL"), artifactname);
                     }
-                    pickup.gameObject.AddComponent<GenericObjectiveProvider>().objectiveToken = string.Format(Language.GetString("OBJECTIVE_ARTIFACT_TRIAL"), artifactname);
                     break;
                 case "mysteryspace":
-                    GameObject MSObelisk = GameObject.Find("/MS_Obelisk");
-                    MSObelisk.AddComponent<PingInfoProvider>().pingIconOverride = PingIcons.QuestionMarkIcon;
-                    GameObject MSObjective = new GameObject("MSObjective");
-                    MSObjective.transform.SetParent(MSObelisk.transform);
-                    MSObjective.AddComponent<GenericObjectiveProvider>().objectiveToken = "OBJECTIVE_GLASS_YOURSELF";
-                    //MSObjective.SetActive(false);
-                    /*MSObelisk.gameObject.GetComponentInChildren<OnPlayerEnterEvent>().action.m_PersistentCalls.AddListener(
-                    new PersistentCall
+                    if (WConfig.cfgRemindersOther.Value)
                     {
-                        m_Target = MSObjective,
-                        m_MethodName = "SetActive",
-                        m_Mode = PersistentListenerMode.Bool,
-                        m_Arguments = new ArgumentCache
+                        GameObject MSObelisk = GameObject.Find("/MS_Obelisk");
+                        MSObelisk.AddComponent<PingInfoProvider>().pingIconOverride = PingIcons.QuestionMarkIcon;
+                        GameObject MSObjective = new GameObject("MSObjective");
+                        MSObjective.transform.SetParent(MSObelisk.transform);
+                        MSObjective.AddComponent<GenericObjectiveProvider>().objectiveToken = "OBJECTIVE_GLASS_YOURSELF";
+                        //MSObjective.SetActive(false);
+                        /*MSObelisk.gameObject.GetComponentInChildren<OnPlayerEnterEvent>().action.m_PersistentCalls.AddListener(
+                        new PersistentCall
                         {
-                            boolArgument = true,
-                        }
-                    });*/
-
+                            m_Target = MSObjective,
+                            m_MethodName = "SetActive",
+                            m_Mode = PersistentListenerMode.Bool,
+                            m_Arguments = new ArgumentCache
+                            {
+                                boolArgument = true,
+                            }
+                        });*/
+                    }
                     break;
                 case "conduitcanyon":
                     //Show key amount in objectives

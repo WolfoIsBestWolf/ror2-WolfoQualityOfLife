@@ -13,6 +13,10 @@ namespace WolfoQoL_Client
             LegacyResourcesAPI.Load<BuffDef>("buffdefs/AffixHauntedRecipient").buffColor = new Color32(148, 215, 214, 255); //94D7D6 Celestine Elite
             LegacyResourcesAPI.Load<BuffDef>("buffdefs/SmallArmorBoost").buffColor = new Color(0.6784f, 0.6118f, 0.4118f, 1f);
             LegacyResourcesAPI.Load<BuffDef>("buffdefs/WhipBoost").buffColor = new Color32(245, 158, 73, 255); //E8813D
+          
+            BuffDef bdBugWings = Addressables.LoadAssetAsync<BuffDef>(key: "RoR2/Base/Jetpack/bdBugWings.asset").WaitForCompletion();
+            //bdBugWings.iconSprite = Assets.Bundle.LoadAsset<Sprite>("Assets/WQoL/Buffs/texBuffBeetleUp.png");
+            bdBugWings.buffColor = new Color32(218, 136, 251, 255); //DA88FB Tesla Coil
         }
 
         public static void Awake()
@@ -41,6 +45,10 @@ namespace WolfoQoL_Client
             bdJailed.iconSprite = Assets.Bundle.LoadAsset<Sprite>("Assets/WQoL/Buffs/texBuffJailed.png");
             bdJailed.buffColor = Color.white;//0.8302 0.6986 0.0744 1
 
+
+            //BuffDef bdBugWings = Addressables.LoadAssetAsync<BuffDef>(key: "RoR2/Base/Jetpack/bdBugWings.asset").WaitForCompletion();
+            //bdBugWings.iconSprite = Assets.Bundle.LoadAsset<Sprite>("Assets/WQoL/Buffs/texBuffBeetleUp.png");
+            //bdBugWings.buffColor = new Color32(218, 136, 251, 255); //DA88FB Tesla Coil
         }
 
     }

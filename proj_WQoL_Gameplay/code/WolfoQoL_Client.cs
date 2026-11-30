@@ -13,16 +13,16 @@ using System.Security.Permissions;
 
 namespace WQoL_Gameplay
 {
-    [BepInPlugin("Wolfo.WolfoQoL_Gameplay", "WolfoQoL_Gameplay", "1.1.0")]
+    [BepInPlugin("Wolfo.WolfoQoL_Gameplay", "WolfoQoL_Gameplay", "1.2.0")]
     [NetworkCompatibility(CompatibilityLevel.NoNeedForSync, VersionStrictness.DifferentModVersionsAreOk)]
     public class WGQoLMain : BaseUnityPlugin
     {
-        public static ManualLogSource log;
+        public static ManualLogSource Log;
 
 
         public void Awake()
         {
-            log = Logger;
+            Log = Logger;
 
             WConfig.Start();
 
@@ -33,6 +33,9 @@ namespace WQoL_Gameplay
             Eclipse.Start();
 
             GameModeCatalog.availability.CallWhenAvailable(WConfig.RiskConfig);
+
+            ClassicStageInfo.contentSourceMixLimitDefault = int.MaxValue;
+
         }
 
 

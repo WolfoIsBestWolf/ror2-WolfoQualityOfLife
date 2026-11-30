@@ -69,19 +69,34 @@ namespace WolfoQoL_Client
                     switch (pickupDef.itemTier)
                     {
                         case ItemTier.Tier1:
-                            self.tier1ParticleEffect.SetActive(true);
+                            if (self.tier1ParticleEffect)
+                            {
+                                self.tier1ParticleEffect.SetActive(true);
+                            }
                             break;
                         case ItemTier.Tier2:
-                            self.tier2ParticleEffect.SetActive(true);
+                            if (self.tier2ParticleEffect)
+                            {
+                                self.tier2ParticleEffect.SetActive(true);
+                            }
                             break;
                         case ItemTier.Tier3:
-                            self.tier3ParticleEffect.SetActive(true);
+                            if (self.tier3ParticleEffect)
+                            {
+                                self.tier3ParticleEffect.SetActive(true);
+                            }
                             break;
                         case ItemTier.Boss:
-                            self.bossParticleEffect.SetActive(true);
+                            if (self.bossParticleEffect)
+                            { 
+                                self.bossParticleEffect.SetActive(true);
+                            }
                             break;
                         case ItemTier.Lunar:
-                            self.lunarParticleEffect.SetActive(true);
+                            if (self.lunarParticleEffect)
+                            {
+                                self.lunarParticleEffect.SetActive(true);
+                            }
                             break;
                         case ItemTier.VoidTier1:
                         case ItemTier.VoidTier2:
@@ -96,7 +111,10 @@ namespace WolfoQoL_Client
                     }
                     if (pickupDef.itemTier == orange)
                     {
-                        self.equipmentParticleEffect.SetActive(true);
+                        if (self.equipmentParticleEffect)
+                        {
+                            self.equipmentParticleEffect.SetActive(true);
+                        }
                     }
                 }
             }
@@ -144,6 +162,10 @@ namespace WolfoQoL_Client
         {
             orig(self, newOptions);
             PickupIndexNetworker index = self.GetComponent<PickupIndexNetworker>();
+            if (index == null)
+            {
+                return;
+            }
 
             bool isVoid = self.name.StartsWith("Option");
             bool isFragment = self.name.StartsWith("Fragment");
@@ -162,7 +184,6 @@ namespace WolfoQoL_Client
                     Highlight original = self.GetComponent<Highlight>();
                     original.highlightColor = Highlight.HighlightColor.custom;
                     original.CustomColor = new Color(0.933f, 0.791f, 0.505f, 1);
-
                 }
             }
             if (isVoid || isFragment)
@@ -175,8 +196,6 @@ namespace WolfoQoL_Client
                 self.GetComponent<Highlight>().isOn = true;
 
             }
-
-
 
         }
 

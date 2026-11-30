@@ -160,9 +160,21 @@ namespace WolfoQoL_Client.Reminders
             {
                 FailObjective(reminder.Objective_RegenScrap);
             }
+            if (reminder.Objective_Quality_Collectors)
+            {
+                FailObjective(reminder.Objective_Quality_Collectors);
+            }
             if (reminder.Objective_NewtShrine)
             {
                 FailObjective(reminder.Objective_NewtShrine);
+            }
+            if (reminder.Objective_Halcyon)
+            {
+                FailObjective(reminder.Objective_Halcyon);
+            }
+            if (reminder.Objective_AccessNode)
+            {
+                FailObjective(reminder.Objective_AccessNode);
             }
         }
 
