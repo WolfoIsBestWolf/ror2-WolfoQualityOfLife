@@ -84,8 +84,9 @@ namespace WolfoQoL_Client
             {
                 return SceneCatalog.FindSceneDef("dampcavesimple");
             }
-            string shortened = scene.cachedName.Remove(0, 2);
-            return SceneCatalog.FindSceneDef(scene.cachedName.Remove(0, 2));
+            //Modded Simulacrum stages may have no normal stage, fall back to itself so the logbook setup doesn't abort
+            SceneDef normal = SceneCatalog.FindSceneDef(scene.cachedName.Remove(0, 2));
+            return normal ? normal : scene;
 
         }
 
